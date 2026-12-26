@@ -1,170 +1,370 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr-BE">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mes sites · Antoine</title>
 <meta name="description" content="Page d'accueil qui rassemble tous mes sites.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b4532a'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23fff' font-family='Georgia,serif'>A</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131218" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%236e1b29' d='M0 0h16v16H0z'/><path fill='%231d3f2d' d='M16 0h16v16H16z'/><path fill='%23edb46a' d='M0 16h16v16H0z'/><path fill='%23c4183c' d='M16 16h16v16H16z'/></svg>">
+<link rel="preload" href="polices/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Les annonces du jour restent cachées le temps d'être lues ; passé 1,5 s, la phrase écrite dans la page s'affiche. */
+document.documentElement.classList.add("attente");
+setTimeout(function () { document.documentElement.classList.remove("attente"); }, 1500);
+</script>
 <style>
+  /* Polices : celles des sites eux-mêmes (licence SIL OFL, voir polices/LICENCE.txt). */
+  @font-face { font-family: "Young Serif"; src: url(polices/young-serif.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Gloock"; src: url(polices/gloock.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "IM Fell English"; src: url(polices/im-fell-english.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Big Shoulders"; font-weight: 800; src: url(polices/big-shoulders-800.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Caveat"; font-weight: 600; src: url(polices/caveat-600.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Atkinson"; font-weight: 400; src: url(polices/atkinson-400.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Atkinson"; font-weight: 700; src: url(polices/atkinson-700.woff2) format("woff2"); font-display: swap; }
+
   :root {
-    --fond: #f6f1e9; --carte: #fffdf9; --texte: #2a2420; --doux: #6f655c;
-    --trait: #e4dacb; --accent: #b4532a;
+    color-scheme: light dark;
+    --mur: #fff; --encre: #1c1b22; --doux: #5d5b67; --filet: #dddce3;
+    --papier: #fff;            /* étiquette du vin, panneau du cinéma */
+    --g: 22px;                 /* marge intérieure, la même dans tous les mondes */
   }
   @media (prefers-color-scheme: dark) {
-    :root { --fond: #1b1816; --carte: #24201d; --texte: #efe7dc; --doux: #a89d91;
-            --trait: #3a332d; --accent: #e08458; }
+    :root { --mur: #131218; --encre: #eceaf1; --doux: #a7a4b3; --filet: #322f3b; --papier: #ece7e6; }
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; background: var(--fond); color: var(--texte);
-    font: 16px/1.55 Inter, system-ui, sans-serif;
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--mur); color: var(--encre); font: 400 16px/1.4 Atkinson, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  h1, h2, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+
+  .tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: calc(14px + env(safe-area-inset-top, 0px)) var(--g) 12px; }
+  .tete h1 { font-size: 20px; line-height: 1.2; }
+  .tete p { color: var(--doux); }
+
+  /* Un voyage à venir ou en cours : un panneau de route, au-dessus de tout le reste */
+  .depart { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; padding: 12px 14px; border: 3px solid #fff; outline: 4px solid #1d5a9e; background: #1d5a9e; color: #fff; text-decoration: none; margin: 6px 14px 18px; border-radius: 6px; }
+  .depart b { font-size: 24px; line-height: 1.15; }
+
+  /* ---- Les mondes : même grille partout (enseigne, annonce du jour, raccourcis), chacun ses matières ---- */
+  .mondes { display: grid; }
+  .monde { display: grid; grid-row: span 2; grid-template-rows: subgrid; color: #fff; }
+  .scene { position: relative; isolation: isolate; overflow: clip; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; justify-items: start; gap: 12px; padding: 20px var(--g) 18px; background: var(--fond); }
+  .scene::before, .scene::after { position: absolute; z-index: -1; pointer-events: none; }
+  .monde h2 { font-weight: 400; line-height: 1.05; }
+  .monde h2 a { color: inherit; text-decoration: none; }
+  .monde h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }   /* toute la scène ouvre le site */
+  .monde h2 a:focus-visible { outline: none; }
+  .monde h2 a:focus-visible::after { outline: 3px solid #fff; outline-offset: -6px; }
+
+  .annonce { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .45em; }
+  .annonce .plus { margin-left: auto; }
+  .annonce .plus + .nom { flex-basis: 100%; }
+  .annonce a { position: relative; z-index: 2; color: inherit; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+  .annonce a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .attente .annonce:not(.lue) { visibility: hidden; }
+
+  .monde nav { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--socle); }
+  .monde nav a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 6px 8px; color: #fff; text-decoration: none; text-align: center; font-size: 15px; line-height: 1.2; }
+  .monde nav a + a { box-shadow: -1px 0 #ffffff33; }
+  .monde nav a:hover { background: #ffffff1f; }
+  .monde nav a:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+  .pastille { padding: 2px 7px; border-radius: 99px; background: #fff; color: var(--socle); font-size: 13px; line-height: 1.3; }
+
+  /* La cuisine : un store de brasserie, l'ardoise du plat du jour */
+  .cuisine { --fond: #6e1b29; --socle: #4d0f1a; --creme: #fbf3e2; --dent: 11px; }
+  .cuisine .scene { padding-top: 38px; color: var(--creme); }
+  .cuisine .scene::before {
+    content: ""; inset: 0 0 auto; height: 24px;
+    background: repeating-linear-gradient(90deg, var(--creme) 0 calc(2 * var(--dent)), #a83245 0 calc(4 * var(--dent)));
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--dent)) no-repeat, radial-gradient(circle var(--dent) at 50% calc(100% - var(--dent)), #000 97%, #0000) 0 0 / calc(2 * var(--dent)) 100%;
+    mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--dent)) no-repeat, radial-gradient(circle var(--dent) at 50% calc(100% - var(--dent)), #000 97%, #0000) 0 0 / calc(2 * var(--dent)) 100%;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 72px 20px 48px; }
-  header { margin-bottom: 40px; }
-  .sur-titre { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
-  h1 { font: 600 clamp(34px, 6vw, 48px)/1.1 Fraunces, Georgia, serif; margin: 0 0 12px; }
-  header p { color: var(--doux); margin: 0; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  a.site {
-    display: grid; grid-template-columns: 52px 1fr auto; gap: 18px; align-items: center;
-    padding: 20px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px;
-    color: inherit; text-decoration: none; transition: border-color .15s, transform .15s;
+  .cuisine h2 { font-family: "Young Serif", Georgia, serif; font-size: 9.3cqi; }
+  .cuisine h2 i { font-style: normal; color: #d9b46a; }
+  .cuisine .annonce { justify-self: stretch; padding: 8px 13px 9px; border: 5px solid #7a5538; border-radius: 3px; background: #27302b; color: #f4efe2; font: 600 23px/1.1 Caveat, cursive; }
+  .cuisine .annonce .nom { font-size: 28px; }
+  .cuisine .annonce .quoi, .cuisine .annonce .plus { color: #b9c2b6; }
+
+  /* L'œnologie : une étiquette sur le verre d'une bouteille, le post-it du cours */
+  .vin { --reflet: 180deg; --fond: linear-gradient(var(--reflet), #12291d, #1d3f2d 9%, #3a7352 14%, #3a7352 17%, #1f4531 25%, #1a3a29 72%, #28563d 90%, #12291d); --socle: #0d2016; }
+  .vin h2 { margin: 0 -15px; padding: 11px 15px 14px; background: var(--papier); color: #24191d; outline: 1px solid #7b1e36; outline-offset: -5px; font-family: Gloock, Georgia, serif; font-size: 9.4cqi; }
+  .vin .annonce { justify-self: end; margin-top: -20px; padding: 8px 18px 7px 16px; background: #f7e36e; color: #3a2f00; font: 600 24px/1.05 Caveat, cursive; transform: rotate(-1.6deg); box-shadow: 0 9px 12px -9px #000c; }
+  .vin .annonce:has(.quoi) { flex-direction: column; }
+  .vin .annonce .nom { font-size: 1.12em; }
+
+  /* La campagne : l'aube sur le Lac de Vapeur */
+  .lames { --fond: linear-gradient(#1f1c36, #2b2748 38%, #553559 66%, #a24c66 84%, #d97e5e 94%, #f6d58f); --socle: #17142b; }
+  .lames .scene { padding-bottom: 32px; }
+  .lames .scene::before {
+    content: ""; inset: 0 0 40%; opacity: .8;
+    background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, #0000 51%), radial-gradient(1px 1px at 27% 62%, #fff 50%, #0000 51%), radial-gradient(1.4px 1.4px at 44% 12%, #fff 50%, #0000 51%), radial-gradient(1px 1px at 61% 76%, #fff 50%, #0000 51%), radial-gradient(1.3px 1.3px at 82% 20%, #fff 50%, #0000 51%), radial-gradient(1px 1px at 94% 58%, #fff 50%, #0000 51%), radial-gradient(1px 1px at 5% 80%, #fff 50%, #0000 51%);
   }
-  a.site:hover, a.site:focus-visible { border-color: var(--accent); transform: translateY(-2px); outline: none; }
-  .icone { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font-size: 26px; background: var(--fond); }
-  .site h2 { font: 600 20px/1.25 Fraunces, Georgia, serif; margin: 0 0 3px; }
-  .site p { margin: 0; color: var(--doux); font-size: 14.5px; }
-  .fleche { color: var(--accent); font-size: 20px; transition: transform .15s; }
-  a.site:hover .fleche { transform: translateX(3px); }
-  .titre-section { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--doux); font-weight: 500; margin: 0 0 12px; }
-  section + section { margin-top: 36px; }
-  .historique { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--trait); }
-  .historique h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--doux); font-weight: 500; margin: 0 0 10px; }
-  .historique ul { gap: 4px; }
-  a.passe { display: flex; gap: 8px; align-items: baseline; color: var(--doux); text-decoration: none; font-size: 14px; padding: 4px 0; }
-  a.passe:hover, a.passe:focus-visible { color: var(--accent); }
-  a.passe .date { font-size: 12px; opacity: .75; }
-  footer { margin-top: 44px; color: var(--doux); font-size: 13px; }
-  @media (max-width: 480px) {
-    main { padding-top: 48px; }
-    a.site { grid-template-columns: 44px 1fr; gap: 14px; padding: 16px; }
-    .icone { width: 44px; height: 44px; font-size: 22px; }
-    .fleche { display: none; }
+  .lames .scene::after { content: ""; right: 10px; bottom: calc(var(--soleil) / -2); --soleil: 88px; width: var(--soleil); height: var(--soleil); border-radius: 50%; background: radial-gradient(circle, #fff6da, #fce0a0 45%, #f2bc6b 70%); box-shadow: 0 0 60px 14px #f7c47859; }
+  .lames h2 { font-family: "IM Fell English", Georgia, serif; font-size: 10.6cqi; }
+  .lames .annonce { font: 400 20px/1.2 "IM Fell English", Georgia, serif; }
+  .lames .annonce .plus { display: none; }
+  .lames nav { background: linear-gradient(#c25a6e 2px, #0000 2px), var(--socle); }
+
+  /* Les films : le rideau, l'enseigne à ampoules, le panneau à lettres */
+  .films { --fond: repeating-linear-gradient(90deg, #8d1430 0 14px, #a51b3b 14px 26px, #740e26 26px 40px); --socle: #3a0714; }
+  .films h2 { margin: 0 -17px; padding: 7px 12px 9px; border: 5px dotted #ffe3a3; border-radius: 7px; background: #c4183c; font: 800 11.7cqi/1 "Big Shoulders", Impact, sans-serif; }
+  .films .annonce { justify-self: stretch; padding: 7px 13px 6px; border-radius: 2px; background: var(--papier); color: #1d0509; font: 800 26px/1.15 "Big Shoulders", Impact, sans-serif; }
+  .films .annonce .quoi { color: #a5183a; }
+  .films .annonce .nom { text-transform: uppercase; }
+  .films .annonce .quoi, .films .annonce .plus { font-size: 21px; }
+
+  .suite { display: grid; gap: 26px; padding: 26px var(--g) calc(36px + env(safe-area-inset-bottom, 0px)); }
+  .suite h2 { font-size: 17px; line-height: 1.3; margin-bottom: 4px; }
+  .suite li { color: var(--doux); }
+  .suite a { display: inline-block; padding: 11px 0; margin-right: 6px; color: var(--encre); text-underline-offset: .2em; text-decoration-color: var(--doux); text-decoration-thickness: 1px; }
+  .suite a:hover { text-decoration-thickness: 2px; }
+  .suite a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+  /* Tablette : deux par deux */
+  @media (min-width: 640px) {
+    .mondes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .suite ul { display: flex; flex-wrap: wrap; gap: 0 34px; }
+  }
+
+  /* Ordinateur : les quatre côte à côte, l'annonce prend la place d'honneur */
+  @media (min-width: 1020px) {
+    :root { --g: 30px; }
+    .tete { padding-block: 20px 18px; }
+    .tete h1 { font-size: 26px; }
+    .mondes { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); grid-auto-rows: 1fr auto; min-height: min(700px, calc(100svh - 72px)); }
+    .monde h2 span { display: block; }
+    .monde nav { grid-auto-flow: row; align-content: start; padding: 10px 0; }
+    .monde nav a { justify-content: flex-start; padding-inline: var(--g); min-height: 48px; font-size: 17px; }
+    .monde nav a + a { box-shadow: 0 -1px #ffffff26; }
+    .scene { padding: 92px var(--g) 40px; gap: 30px; }
+    .annonce { flex-flow: column; gap: 0; }
+    .annonce .plus { order: 1; margin-left: 0; }
+    .annonce .plus + .nom { flex-basis: auto; }
+
+    .cuisine { --dent: 15px; }
+    .cuisine .scene { padding-top: 92px; }
+    .cuisine .scene::before { height: 60px; }
+    .cuisine h2 { font-size: min(17.6cqi, 78px); }
+    .cuisine .annonce { min-height: 226px; padding: 16px 20px 14px; border-width: 9px; align-items: center; justify-content: space-between; text-align: center; line-height: 1; }
+    .cuisine .annonce .nom { font-size: min(12.6cqi, 46px); }
+    .cuisine .annonce .quoi, .cuisine .annonce .plus { font-size: 27px; }
+
+    .vin { --reflet: 90deg; }
+    .vin .scene { padding-top: 70px; }
+    .vin h2 { justify-self: stretch; padding-block: 22px 28px; font-size: min(17.4cqi, 77px); }
+    .vin .annonce { justify-self: start; margin-top: 0; min-height: 212px; padding: 26px min(26px, 7cqi) 20px min(22px, 6cqi); transform: rotate(-3deg); }
+    .vin .annonce .quoi { width: min-content; min-width: 6.4em; font-size: 27px; }
+    .vin .annonce .nom { margin-top: auto; font-size: min(42px, 17cqi); white-space: nowrap; }
+
+    .lames .scene::after { --soleil: 230px; right: 50%; margin-right: calc(var(--soleil) / -2); }
+    .lames h2 { font-size: min(20.4cqi, 90px); }
+    .lames .annonce { margin-bottom: 150px; font-size: min(12cqi, 46px); }
+    .lames .annonce .quoi, .lames .annonce .plus { display: block; font-size: 21px; }
+    .lames .annonce .plus { margin-top: 6px; }
+
+    .films .scene { padding-top: 71px; }
+    .films h2 { justify-self: stretch; margin-inline: -21px; padding: 14px 14px 18px; border-width: 7px; font-size: min(25cqi, 108px); line-height: .95; }
+    .films .annonce { min-height: 226px; padding: 18px 20px 14px; font-size: min(15.5cqi, 60px); line-height: 1; }
+    .films .annonce .quoi, .films .annonce .plus { font-size: 26px; }
+    .films .annonce .nom { margin-top: 10px; }
+    .films .annonce .plus { margin: auto 0 0 auto; padding-top: 8px; }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .cuisine .scene::before, .vin .annonce, .lames .scene::after { transition: height .3s, transform .4s; }
+      .cuisine:hover .scene::before { height: 76px; }
+      .vin:hover .annonce { transform: none; }
+      .lames:hover .scene::after { transform: translateY(-34px); }
+      .films:hover h2 { border-color: #fff6d8; box-shadow: 0 0 34px #ffd98a80; }
+    }
   }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="sur-titre">Antoine</p>
-    <h1>Mes sites</h1>
-    <p>Tout au même endroit.</p>
-  </header>
 
-  <!-- Pour ajouter un site : copier un bloc <li> et changer le lien, l'icône, le titre et la description.
-       Voyages : mettre la date de fin dans data-fin ; une fois passée, le voyage descend tout seul dans « Historique ».
-       Un site publié sur GitHub mais oublié ici apparaît quand même, en bas, dans « Autres sites ». -->
+<header class="tete">
+  <h1>Mes sites</h1>
+  <p id="date"></p>
+</header>
 
-  <section id="bloc-voyages">
-    <h3 class="titre-section">Voyages</h3>
-    <ul id="voyages">
-      <li data-fin="2026-11-28" data-historique="🌊 Criel-sur-Mer · novembre 2026"><a class="site" href="/criel/">
-        <span class="icone" aria-hidden="true">🌊</span>
-        <span><h2>Criel-sur-Mer · 22–28 novembre</h2><p>Notre semaine en Normandie : programme, repas, courses, valise, balades et restos.</p></span>
-        <span class="fleche" aria-hidden="true">→</span>
-      </a></li>
-    </ul>
+<div id="departs"></div>
+
+<!-- Ajouter un site : copier une <section class="monde"> et changer le lien, le nom et les raccourcis.
+     Ses couleurs : style="--fond: #1d5a9e; --socle: #123a66" sur la section, ou un bloc de style à lui comme les autres.
+     La phrase de class="annonce" s'affiche telle quelle ; les quatre premiers sites la remplacent par une annonce du jour (script en bas). -->
+<main class="mondes">
+
+  <section class="monde cuisine">
+    <div class="scene">
+      <h2><a href="/cuisine/"><span>Carnet</span> <span>de cuisine<i>.</i></span></a></h2>
+      <p class="annonce" id="a-cuisine">Mes recettes, simples ou grande cuisine</p>
+    </div>
+    <nav aria-label="Raccourcis du carnet de cuisine">
+      <a href="/cuisine/liste-de-courses/">Courses <b class="pastille" id="n-courses" hidden></b></a>
+      <a href="/cuisine/menu/">Menu</a>
+      <a href="/cuisine/hasard/">Au hasard</a>
+    </nav>
   </section>
 
-  <section>
-    <h3 class="titre-section">Mes sites</h3>
-    <ul>
-      <li><a class="site" href="/cuisine/">
-        <span class="icone" aria-hidden="true">🍳</span>
-        <span><h2>Carnet de cuisine</h2><p>Mes recettes, en version simple ou grande cuisine, avec liste de courses.</p></span>
-        <span class="fleche" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="site" href="/revisions-oenologie/">
-        <span class="icone" aria-hidden="true">🍷</span>
-        <span><h2>Révisions Œnologie</h2><p>Révisions pour l'examen d'œnologie CEFOR, cours 1 à 5.</p></span>
-        <span class="fleche" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="site" href="/campagne-isidoro/">
-        <span class="icone" aria-hidden="true">📜</span>
-        <span><h2>Le Registre d'Isidoro</h2><p>Campagne D&amp;D 3.5 : séances, journal, personnages, lieux et règles.</p></span>
-        <span class="fleche" aria-hidden="true">→</span>
-      </a></li>
-      <li><a class="site" href="/films/">
-        <span class="icone" aria-hidden="true">🎬</span>
-        <span><h2>Nos films et séries</h2><p>Ce qu'on a vu, avec nos notes sur 10.</p></span>
-        <span class="fleche" aria-hidden="true">→</span>
-      </a></li>
-    </ul>
+  <section class="monde vin">
+    <div class="scene">
+      <h2><a href="/revisions-oenologie/"><span>Carnet</span> <span>d'œnologie</span></a></h2>
+      <p class="annonce" id="a-vin">Les vins de France, région par région</p>
+    </div>
+    <nav aria-label="Raccourcis du carnet d'œnologie">
+      <a href="/revisions-oenologie/#x-jour">Révision du jour <b class="pastille" id="n-jour" hidden>faite</b></a>
+      <a href="/revisions-oenologie/#ma-fiche">Remplir une fiche</a>
+      <a href="/revisions-oenologie/#x-blanc">Examen blanc</a>
+    </nav>
   </section>
 
-  <section id="bloc-autres" hidden>
-    <h3 class="titre-section">Autres sites</h3>
-    <ul id="autres"></ul>
+  <section class="monde lames">
+    <div class="scene">
+      <h2><a href="/campagne-isidoro/"><span>Les Lames</span> <span>de Tymora</span></a></h2>
+      <p class="annonce" id="a-lames">Notre campagne de D&amp;D 3.5</p>
+    </div>
+    <nav aria-label="Raccourcis de la campagne">
+      <a href="/campagne-isidoro/prochaine-seance.html">La suite</a>
+      <a href="/campagne-isidoro/carnet.html">Carnet de séance</a>
+      <a href="/campagne-isidoro/journal.html">Le journal</a>
+    </nav>
   </section>
 
-  <section class="historique">
-    <h3>Historique</h3>
-    <ul id="historique">
-      <li><a class="passe" href="/bruges/"><span aria-hidden="true">🇧🇪</span> Bruges · novembre 2026 <span class="date">voyage passé</span></a></li>
-      <li><a class="passe" href="/florence/"><span aria-hidden="true">🇮🇹</span> Florence · octobre 2026 <span class="date">voyage passé</span></a></li>
-    </ul>
+  <section class="monde films">
+    <div class="scene">
+      <h2><a href="/films/"><span>Nos films</span> <span>et séries</span></a></h2>
+      <p class="annonce" id="a-films">Ce qu'on a vu, noté sur 10</p>
+    </div>
+    <nav aria-label="Raccourcis des films et séries">
+      <a href="/films/#notes">Toutes nos notes</a>
+      <a href="/films/#desaccords">Nos désaccords</a>
+    </nav>
   </section>
 
-  <footer>antotilm.github.io</footer>
 </main>
-<script>
-/* 1. Les voyages terminés descendent dans l'historique. */
-(function () {
-  var d = new Date();
-  var auj = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  var hist = document.getElementById("historique");
-  document.querySelectorAll("#voyages li[data-fin]").forEach(function (li) {
-    if (li.dataset.fin >= auj) return;
-    var a = li.querySelector("a");
-    var n = document.createElement("li");
-    var lien = document.createElement("a");
-    lien.className = "passe"; lien.href = a.getAttribute("href");
-    lien.innerHTML = li.dataset.historique + ' <span class="date">voyage passé</span>';
-    n.appendChild(lien); hist.insertBefore(n, hist.firstChild); li.remove();
-  });
-  if (!document.querySelector("#voyages li")) document.getElementById("bloc-voyages").hidden = true;
-})();
 
-/* 2. Les sites publiés sur GitHub Pages mais absents de cette page s'ajoutent tout seuls. */
-(function () {
-  var connus = {};
-  document.querySelectorAll("main a[href^='/']").forEach(function (a) { connus[a.getAttribute("href").split("/")[1].toLowerCase()] = true; });
-  function montrer(depots) {
-    var ul = document.getElementById("autres"), n = 0;
-    depots.forEach(function (r) {
-      var nom = r.name.toLowerCase();
-      if (!r.has_pages || nom === "antotilm.github.io" || connus[nom]) return;
-      var li = document.createElement("li");
-      li.innerHTML = '<a class="site" href="/' + encodeURIComponent(r.name) + '/"><span class="icone" aria-hidden="true">🌐</span><span><h2></h2><p></p></span><span class="fleche" aria-hidden="true">→</span></a>';
-      li.querySelector("h2").textContent = r.name;
-      li.querySelector("p").textContent = r.description || "Ajouté automatiquement : pense à lui donner une vraie place ici.";
-      ul.appendChild(li); n++;
-    });
-    if (n) document.getElementById("bloc-autres").hidden = false;
-  }
+<div class="suite">
+  <!-- Un site publié sur GitHub mais oublié plus haut apparaît ici tout seul. data-ignorer : ceux qu'on ne veut pas voir (séparés par des espaces). -->
+  <section id="autres" data-ignorer="oenologie" hidden>
+    <h2>Autres sites</h2>
+    <ul></ul>
+  </section>
+
+  <!-- Voyages : le plus récent en premier. Avec data-debut et data-fin, il s'affiche en haut de la page jusqu'à son dernier jour, puis redescend ici. -->
+  <section>
+    <h2>Historique</h2>
+    <ul id="voyages">
+      <li data-debut="2026-11-22" data-fin="2026-11-28"><a href="/criel/">Criel-sur-Mer</a> novembre 2026</li>
+      <li><a href="/bruges/">Bruges</a> novembre 2026</li>
+      <li><a href="/florence/">Florence</a> octobre 2026</li>
+    </ul>
+  </section>
+</div>
+
+<script src="/revisions-oenologie/js/programme.js" defer></script>
+<script src="/films/donnees.js" defer></script>
+<script type="module">
+/* Rien à tenir à jour ici : les annonces sont lues dans les sites eux-mêmes.
+   Si l'un d'eux ne répond pas ou change de forme, la phrase écrite dans la page reste en place. */
+const $ = (id) => document.getElementById(id);
+const date = new Date();
+const enISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const numero = (iso) => { const [a, m, j] = iso.split("-").map(Number); return Math.round(Date.UTC(a, m - 1, j) / 864e5); };
+const aujourdhui = enISO(date), J = numero(aujourdhui);
+const dans = (n) => (n === 0 ? "aujourd'hui" : n === 1 ? "demain" : `dans ${n} jours`);
+const enClair = (iso) => new Date(iso + "T12:00").toLocaleDateString("fr-BE", { day: "numeric", month: "long" });
+const duJour = (liste) => liste[(J * 7919) % liste.length];   /* un autre chaque jour, tous y passent avant de revenir */
+const lire = (cle) => { try { return JSON.parse(localStorage.getItem(cle)); } catch { return null; } };
+
+const page = async (url) => {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} : ${r.status}`);
+  return new DOMParser().parseFromString(await r.text(), "text/html");
+};
+
+function annoncer(id, quoi, nom, { lien, plus } = {}) {
+  const bout = (classe, texte, balise = "span") => Object.assign(document.createElement(balise), { className: classe, textContent: texte });
+  const n = bout("nom", nom, lien ? "a" : "span");
+  if (lien) n.href = lien;
+  $(id).replaceChildren(bout("quoi", quoi), " ", ...(plus ? [bout("plus", plus), " "] : []), n);
+}
+
+const annonces = {
+  /* Le plat du jour : de saison, prêt en une heure du lundi au vendredi, sans limite le week-end. */
+  async "a-cuisine"() {
+    const saison = [3, 4, 5, 6, 7, 8].includes(date.getMonth()) ? "ete" : "hiver", semaine = date.getDay() % 6 !== 0;
+    const plats = [...(await page("/cuisine/")).querySelectorAll('.ligne[data-type="plat"]')].filter(({ dataset: d }) =>
+      (!d.saison || d.saison === saison) && (!semaine || d.duree <= 60) && !/^petit d/i.test(d.titre));
+    const p = duJour(plats);
+    annoncer("a-cuisine", "Plat du jour", p.dataset.titre, { lien: p.querySelector("a").getAttribute("href"), plus: p.querySelector(".duree")?.textContent });
+  },
+  /* La prochaine échéance du cours (AGENDA, dans js/programme.js). */
+  async "a-vin"() {
+    const e = window.AGENDA.filter((a) => a.d >= aujourdhui).sort((a, b) => a.d.localeCompare(b.d))[0];
+    annoncer("a-vin", e.t, dans(numero(e.d) - J));
+  },
+  /* La dernière séance jouée, telle qu'elle est listée à l'accueil de la campagne. */
+  async "a-lames"() {
+    const li = (await page("/campagne-isidoro/")).querySelector(".dernieres li"), a = li.querySelector("a");
+    annoncer("a-lames", "Dernière séance", a.textContent.replace(/^[^—]*—\s*/, ""), { lien: "/campagne-isidoro/" + a.getAttribute("href"), plus: li.querySelector("span")?.textContent.match(/^\S+ \S+/)?.[0] });
+  },
+  /* Un film à revoir : ceux que j'ai notés 8 et plus. */
+  async "a-films"() {
+    const note = ({ l, e }) => (l && e ? (l + e) / 2 : l || e);
+    const f = duJour(window.FILMS.titres.filter((t) => t.k === "film" && t.l >= 8));
+    annoncer("a-films", "À revoir ce soir", f.t, { plus: `${String(note(f)).replace(".", ",")}/10` });
+  },
+};
+for (const [id, dire] of Object.entries(annonces)) dire().catch(() => {}).then(() => $(id).classList.add("lue"));
+
+/* Ce qui attend dans ce navigateur : la liste de courses en cours, la révision du jour déjà faite.
+   Tous les sites partagent la même adresse, donc la même mémoire. */
+function pastilles() {
+  const liste = lire("carnet:liste"), n = (liste?.recettes?.length || 0) + (liste?.extras?.length || 0);
+  $("n-courses").textContent = n;
+  $("n-courses").hidden = !n;
+  $("n-jour").hidden = !lire("oeno-jour-v1")?.j?.[J]?.[2];
+}
+addEventListener("pageshow", pastilles);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  if (enISO(new Date()) !== aujourdhui) location.reload(); else pastilles();
+});
+
+$("date").textContent = date.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" });
+
+/* Un voyage à venir ou en cours monte en haut de la page ; terminé, il reste dans l'historique. */
+for (const li of document.querySelectorAll("#voyages li[data-fin]")) {
+  const { debut, fin } = li.dataset;
+  if (fin < aujourdhui) continue;
+  const a = li.querySelector("a"), panneau = Object.assign(document.createElement("a"), { className: "depart", href: a.getAttribute("href") });
+  const quand = debut > aujourdhui ? dans(numero(debut) - J) : `jusqu'au ${enClair(fin)}`;
+  panneau.append(Object.assign(document.createElement("b"), { textContent: a.textContent }), Object.assign(document.createElement("span"), { textContent: quand }));
+  $("departs").prepend(panneau);
+  li.remove();
+}
+
+/* Les sites publiés sur GitHub Pages mais absents de cette page. */
+{
+  const bloc = $("autres");
+  const connus = new Set(["antotilm.github.io", ...bloc.dataset.ignorer.split(" "), ...[...document.querySelectorAll("a[href^='/']")].map((a) => a.pathname.split("/")[1].toLowerCase())]);
   try {
-    var cache = JSON.parse(sessionStorage.getItem("depots") || "null");
-    if (cache) { montrer(cache); return; }
-  } catch (e) {}
-  fetch("https://api.github.com/users/AntoTilm/repos?per_page=100")
-    .then(function (r) { return r.ok ? r.json() : []; })
-    .then(function (d) { try { sessionStorage.setItem("depots", JSON.stringify(d)); } catch (e) {} montrer(d); })
-    .catch(function () {});
-})();
+    let depots = JSON.parse(sessionStorage.getItem("sites-publies"));
+    if (!depots) {
+      const r = await fetch("https://api.github.com/users/AntoTilm/repos?per_page=100");
+      depots = r.ok ? (await r.json()).filter((d) => d.has_pages).map((d) => ({ nom: d.name, texte: d.description || "" })) : [];
+      if (r.ok) sessionStorage.setItem("sites-publies", JSON.stringify(depots));
+    }
+    for (const { nom, texte } of depots.filter((d) => !connus.has(d.nom.toLowerCase()))) {
+      const li = document.createElement("li");
+      li.append(Object.assign(document.createElement("a"), { href: `/${encodeURIComponent(nom)}/`, textContent: nom }), " ", texte);
+      bloc.querySelector("ul").append(li);
+      bloc.hidden = false;
+    }
+  } catch { /* GitHub ne répond pas : tant pis pour ce filet de sécurité */ }
+}
 </script>
 </body>
 </html>
