@@ -10,6 +10,6 @@ Page d'accueil publiée sur https://antotilm.github.io/ : elle rassemble les lie
   - Si un site ne répond pas ou change de forme, la phrase écrite dans `index.html` s'affiche à la place.
 - **Ajouter un site** : copier une `<section class="monde">` dans `index.html`, changer le lien, le nom, les raccourcis et les couleurs (`--fond`, `--socle`), puis lancer `publier.bat` depuis `E:\Website`.
 - **Voyages** : ajouter une ligne en haut de la liste « Historique » avec `data-debut` et `data-fin`. Le voyage s'affiche en haut de la page jusqu'à son dernier jour, puis redescend tout seul dans l'historique.
-- **Filet de sécurité** : un site publié sur GitHub Pages mais oublié ici s'affiche quand même dans « Autres sites » (la page interroge l'API publique de GitHub). `data-ignorer` liste ceux à ne pas montrer, comme `oenologie`, l'ancienne version du carnet d'œnologie.
+- **Filet de sécurité** : un site publié sur GitHub Pages mais oublié ici s'affiche quand même dans « Autres sites » (la page interroge l'API publique de GitHub). `data-ignorer` liste ceux à ne pas montrer : `oenologie` (ancienne version du carnet d'œnologie) et l'exercice Robbie Lens, publié deux fois.
 - **Films** : `films/` est une vitrine en lecture seule du carnet privé « Nos films et séries » tenu sur Claude. Pour la mettre à jour, demander à Claude de régénérer `films/donnees.js`. Le site est public : ni prénoms ni commentaires dedans.
 - **Polices** : dans `polices/`, réduites aux caractères du français. Licences dans `polices/LICENCE.txt`.

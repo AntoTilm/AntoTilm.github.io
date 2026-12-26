@@ -247,7 +247,7 @@ setTimeout(function () { document.documentElement.classList.remove("attente"); }
 
 <div class="suite">
   <!-- Un site publié sur GitHub mais oublié plus haut apparaît ici tout seul. data-ignorer : ceux qu'on ne veut pas voir (séparés par des espaces). -->
-  <section id="autres" data-ignorer="oenologie" hidden>
+  <section id="autres" data-ignorer="oenologie RobbieLens AntoiTilm.github.io" hidden>
     <h2>Autres sites</h2>
     <ul></ul>
   </section>
@@ -349,7 +349,7 @@ for (const li of document.querySelectorAll("#voyages li[data-fin]")) {
 /* Les sites publiés sur GitHub Pages mais absents de cette page. */
 {
   const bloc = $("autres");
-  const connus = new Set(["antotilm.github.io", ...bloc.dataset.ignorer.split(" "), ...[...document.querySelectorAll("a[href^='/']")].map((a) => a.pathname.split("/")[1].toLowerCase())]);
+  const connus = new Set(["antotilm.github.io", ...bloc.dataset.ignorer.toLowerCase().split(" "), ...[...document.querySelectorAll("a[href^='/']")].map((a) => a.pathname.split("/")[1].toLowerCase())]);
   try {
     let depots = JSON.parse(sessionStorage.getItem("sites-publies"));
     if (!depots) {
