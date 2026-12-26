@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nos films et séries</title>
+<meta name="description" content="Les films et séries qu'on a vus, avec nos notes sur 10.">
+<meta property="og:title" content="Nos films et séries">
+<meta property="og:description" content="Ce qu'on a vu, avec nos notes sur 10.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238d1430'/><path d='M12 9l11 7-11 7z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --fond: #3a0714; --creux: #2a0410; --trait: #7d2a3f; --encre: #fff1f1; --doux: #f0bcc6;
+    --lui: #7ff0d0; --elle: #ffd36b;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.5 Figtree, system-ui, sans-serif; overflow-x: clip; }
+  h1, h2, .panneau li, .chiffres b, td { font-family: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif; font-weight: 800; line-height: 1.05; }
+  h2 { font-size: clamp(32px, 7vw, 44px); margin: 0 0 14px; }
+  :focus-visible { outline: 3px solid var(--lui); outline-offset: 2px; }
+
+  /* L'enseigne */
+  header { padding: clamp(28px, 6vw, 60px) 16px clamp(44px, 7vw, 76px); background: repeating-linear-gradient(90deg, #8d1430 0 14px, #a51b3b 14px 26px, #740e26 26px 40px); }
+  .enseigne { position: relative; max-width: 720px; margin: auto; padding: 34px 28px 28px; background: #c4183c; border-radius: 12px; box-shadow: 0 14px 0 #2a041080; }
+  .enseigne::before { content: ""; position: absolute; inset: 7px; border: 8px dotted #ffe3a3; border-radius: 6px; pointer-events: none; }
+  h1 { margin: 0 0 18px; text-align: center; font-size: clamp(36px, 10vw, 64px); }
+  .panneau { background: #fff; color: #1d0509; padding: 12px 16px 8px; border-radius: 3px; }
+  .panneau p { margin: 0; font-weight: 600; color: #8d1430; }
+  .panneau ol { list-style: none; margin: 0; padding: 0; }
+  .panneau li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 2px solid #ddd3d5; font-size: clamp(23px, 6.4vw, 40px); text-transform: uppercase; }
+  .panneau li:last-child { border: 0; }
+
+  main { max-width: 1000px; margin: auto; padding: 0 16px; }
+  section { padding-top: clamp(40px, 7vw, 68px); }
+  .chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .chiffres b { display: block; font-size: clamp(44px, 12vw, 76px); }
+  .lui { color: var(--lui); } .elle { color: var(--elle); }
+
+  /* Les écarts */
+  .cle { display: flex; gap: 20px; margin: 0 0 10px; }
+  .cle span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: -1px; }
+  #ecarts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px 48px; }
+  #ecarts b { font-weight: 600; }
+  .piste { position: relative; height: 36px; margin-top: 4px; background: linear-gradient(var(--trait), var(--trait)) center / 100% 2px no-repeat; }
+  .piste i { position: absolute; top: 15px; height: 6px; background: var(--encre); left: calc((100% - 36px) * var(--a) + 18px); width: calc((100% - 36px) * (var(--b) - var(--a))); }
+  .piste span { position: absolute; top: 0; left: calc((100% - 36px) * var(--p)); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; color: var(--creux); }
+  .piste .lui { background: var(--lui); } .piste .elle { background: var(--elle); }
+
+  /* La liste */
+  .outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  label { font-size: 14px; color: var(--doux); }
+  input, select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--encre); background: var(--creux); border: 1px solid var(--trait); border-radius: 8px; }
+  #compte { margin: 14px 0 6px; color: var(--doux); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { position: sticky; top: 0; z-index: 1; background: var(--fond); padding: 10px 0; text-align: left; font-weight: 600; box-shadow: 0 1px 0 var(--trait); }
+  thead th + th, td { width: 60px; text-align: center; }
+  tbody th { padding: 11px 12px 11px 0; text-align: left; font-weight: 600; line-height: 1.3; }
+  tbody th small { display: block; font-size: 14px; font-weight: 400; color: var(--doux); }
+  tbody tr { border-bottom: 1px solid #5a1a2c; }
+  td { font-size: 30px; }
+  td.vide { color: #b0727f; }
+  footer { max-width: 1000px; margin: auto; padding: 44px 16px 56px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; color: var(--doux); font-size: 14px; }
+  footer a { color: var(--lui); padding: 10px 0; }
+  @media (min-width: 760px) {
+    tbody th { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-block: 14px; }
+    tbody th small { text-align: right; }
+    thead th + th, td { width: 90px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="enseigne">
+    <h1>Nos films et séries</h1>
+    <div class="panneau">
+      <p>Nos préférés à deux</p>
+      <ol id="affiche"></ol>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="chiffres" id="chiffres" aria-label="En chiffres"></section>
+  <section>
+    <h2>Là où on n'est pas d'accord</h2>
+    <p class="cle"><span class="lui">Lui</span><span class="elle">Elle</span></p>
+    <ul id="ecarts"></ul>
+  </section>
+  <section>
+    <h2>Toutes nos notes</h2>
+    <div class="outils">
+      <label>Chercher<input id="q" type="search" autocomplete="off"></label>
+      <label>Type<select id="type"><option value="">Films et séries</option><option value="film">Films</option><option value="serie">Séries</option></select></label>
+      <label>Trier par<select id="tri"><option value="m">Moyenne</option><option value="l">Notes de lui</option><option value="e">Notes d'elle</option><option value="y">Plus récents</option><option value="t">Titre</option></select></label>
+    </div>
+    <p id="compte" aria-live="polite"></p>
+    <table>
+      <thead><tr><th scope="col">Titre</th><th scope="col" class="lui">Lui</th><th scope="col" class="elle">Elle</th></tr></thead>
+      <tbody id="liste"></tbody>
+    </table>
+  </section>
+  <noscript><p>Active JavaScript pour voir les notes.</p></noscript>
+</main>
+<footer><span id="maj"></span><a href="/">Tous mes sites</a></footer>
+
+<!-- Les notes sont dans donnees.js : t titre, y année, k type, r réalisateur, l note de lui, e note d'elle.
+     À égalité, l'ordre du fichier fait foi. -->
+<script src="donnees.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i);
+  const E = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const { maj, titres } = window.FILMS;
+  const fr = n => String(Math.round(n * 10) / 10).replace(".", ",");
+  const moy = a => a.reduce((s, n) => s + n, 0) / a.length;
+  const m = x => x.l && x.e ? (x.l + x.e) / 2 : x.l || x.e;
+  const deux = titres.filter(x => x.l && x.e), de = k => titres.map(x => x[k]).filter(Boolean);
+
+  $("affiche").innerHTML = [...deux].sort((a, b) => m(b) - m(a)).slice(0, 5)
+    .map(x => `<li><span>${E(x.t)}</span><span>${fr(m(x))}</span></li>`).join("");
+
+  $("chiffres").innerHTML = `<div><b>${titres.length}</b>titres notés</div>
+    <div><b class="lui">${fr(moy(de("l")))}</b>de moyenne pour lui</div>
+    <div><b class="elle">${fr(moy(de("e")))}</b>de moyenne pour elle</div>`;
+
+  const ec = deux.filter(x => Math.abs(x.l - x.e) > 1).sort((a, b) => Math.abs(b.l - b.e) - Math.abs(a.l - a.e)).slice(0, 10);
+  const bas = Math.min(...ec.flatMap(x => [x.l, x.e])), p = n => (n - bas) / (10 - bas);
+  $("ecarts").innerHTML = ec.map(x => `<li><b>${E(x.t)}</b>
+    <div class="piste" role="img" aria-label="Lui ${E(x.l)}, elle ${E(x.e)}" style="--a:${p(Math.min(x.l, x.e))};--b:${p(Math.max(x.l, x.e))}">
+    <i></i><span class="lui" style="--p:${p(x.l)}">${E(x.l)}</span><span class="elle" style="--p:${p(x.e)}">${E(x.e)}</span></div></li>`).join("");
+
+  const cel = (n, c) => n ? `<td class="${c}">${E(n)}</td>` : `<td class="vide"><span aria-label="pas noté">–</span></td>`;
+  function liste() {
+    const q = $("q").value.trim().toLowerCase(), k = $("type").value, t = $("tri").value;
+    const v = titres.filter(x => (!k || x.k === k) && (!q || (x.t + " " + (x.r || "")).toLowerCase().includes(q)));
+    v.sort((a, b) => t === "t" ? a.t.localeCompare(b.t, "fr") : t === "m" ? m(b) - m(a) : (b[t] || 0) - (a[t] || 0));
+    $("compte").textContent = v.length ? v.length + (v.length > 1 ? " titres" : " titre") : "Aucun titre ne correspond.";
+    $("liste").innerHTML = v.map(x => `<tr><th scope="row"><span>${E(x.t)}</span><small>${[x.y, x.k === "serie" ? "série" : "film", x.r].filter(Boolean).map(E).join(" · ")}</small></th>${cel(x.l, "lui")}${cel(x.e, "elle")}</tr>`).join("");
+  }
+  for (const i of ["q", "type", "tri"]) $(i).addEventListener("input", liste);
+  liste();
+  const [a, mo, j] = maj.split("-").map(Number);
+  $("maj").textContent = "Notes relevées le " + new Date(a, mo - 1, j).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric" }) + ".";
+}
+</script>
+</body>
+</html>
