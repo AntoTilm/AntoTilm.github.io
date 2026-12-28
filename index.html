@@ -235,11 +235,11 @@ setTimeout(function () { document.documentElement.classList.remove("attente"); }
   <section class="monde films">
     <div class="scene">
       <h2><a href="/films/"><span>Nos films</span> <span>et séries</span></a></h2>
-      <p class="annonce" id="a-films">Ce qu'on a vu, noté sur 10</p>
+      <p class="annonce" id="a-films">Quoi regarder ensuite</p>
     </div>
     <nav aria-label="Raccourcis des films et séries">
-      <a href="/films/#notes">Toutes nos notes</a>
-      <a href="/films/#desaccords">Nos désaccords</a>
+      <a href="/films/#idees">Toutes les idées</a>
+      <a href="/films/#deja-vus">Déjà vus</a>
     </nav>
   </section>
 
@@ -310,11 +310,11 @@ const annonces = {
     const li = (await page("/campagne-isidoro/")).querySelector(".dernieres li"), a = li.querySelector("a");
     annoncer("a-lames", "Dernière séance", a.textContent.replace(/^[^—]*—\s*/, ""), { lien: "/campagne-isidoro/" + a.getAttribute("href"), plus: li.querySelector("span")?.textContent.match(/^\S+ \S+/)?.[0] });
   },
-  /* Un film à revoir : ceux que j'ai notés 8 et plus. */
+  /* La prochaine à lancer : le premier titre conseillé qui n'a pas été coché dans ce navigateur. */
   async "a-films"() {
-    const note = ({ l, e }) => (l && e ? (l + e) / 2 : l || e);
-    const f = duJour(window.FILMS.titres.filter((t) => t.k === "film" && t.l >= 8));
-    annoncer("a-films", "À revoir ce soir", f.t, { plus: `${String(note(f)).replace(".", ",")}/10` });
+    const choix = lire("films-v1") || {};
+    const f = window.FILMS.titres.map((t) => ({ ...t, ...choix[t.id] })).find((t) => t.rg && !(t.dv ?? t.vu) && !t.non && !t.cours);
+    annoncer("a-films", "À voir ensuite", f.t, { plus: f.k === "serie" ? "série" : "film" });
   },
 };
 for (const [id, dire] of Object.entries(annonces)) dire().catch(() => {}).then(() => $(id).classList.add("lue"));

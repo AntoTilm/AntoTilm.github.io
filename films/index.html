@@ -1,150 +1,142 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
 <title>Nos films et séries</title>
-<meta name="description" content="Les films et séries qu'on a vus, avec nos notes sur 10.">
+<meta name="description" content="Ce qu'on va regarder ensuite : une idée pour ce soir, puis la suite dans l'ordre, sans spoiler.">
 <meta property="og:title" content="Nos films et séries">
-<meta property="og:description" content="Ce qu'on a vu, avec nos notes sur 10.">
+<meta property="og:description" content="Ce qu'on va regarder ensuite, sans spoiler.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238d1430'/><path d='M12 9l11 7-11 7z' fill='%23fff'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;600&display=swap">
 <style>
-  :root {
-    color-scheme: dark;
-    --fond: #3a0714; --creux: #2a0410; --trait: #7d2a3f; --encre: #fff1f1; --doux: #f0bcc6;
-    --lui: #7ff0d0; --elle: #ffd36b;
-  }
-  * { box-sizing: border-box; min-width: 0; }
-  body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.5 Figtree, system-ui, sans-serif; overflow-x: clip; }
-  h1, h2, .panneau li, .chiffres b, td { font-family: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif; font-weight: 800; line-height: 1.05; }
-  h2 { font-size: clamp(32px, 7vw, 44px); margin: 0 0 14px; }
-  :focus-visible { outline: 3px solid var(--lui); outline-offset: 2px; }
-
-  /* L'enseigne */
-  header { padding: clamp(28px, 6vw, 60px) 16px clamp(44px, 7vw, 76px); background: repeating-linear-gradient(90deg, #8d1430 0 14px, #a51b3b 14px 26px, #740e26 26px 40px); }
-  .enseigne { position: relative; max-width: 720px; margin: auto; padding: 34px 28px 28px; background: #c4183c; border-radius: 12px; box-shadow: 0 14px 0 #2a041080; }
-  .enseigne::before { content: ""; position: absolute; inset: 7px; border: 8px dotted #ffe3a3; border-radius: 6px; pointer-events: none; }
-  h1 { margin: 0 0 18px; text-align: center; font-size: clamp(36px, 10vw, 64px); }
-  .panneau { background: #fff; color: #1d0509; padding: 12px 16px 8px; border-radius: 3px; }
-  .panneau p { margin: 0; font-weight: 600; color: #8d1430; }
-  .panneau ol { list-style: none; margin: 0; padding: 0; }
-  .panneau li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 2px solid #ddd3d5; font-size: clamp(23px, 6.4vw, 40px); text-transform: uppercase; }
-  .panneau li:last-child { border: 0; }
-
-  main { max-width: 1000px; margin: auto; padding: 0 16px; }
-  section { padding-top: clamp(40px, 7vw, 68px); }
-  .chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .chiffres b { display: block; font-size: clamp(44px, 12vw, 76px); }
-  .lui { color: var(--lui); } .elle { color: var(--elle); }
-
-  /* Les écarts */
-  .cle { display: flex; gap: 20px; margin: 0 0 10px; }
-  .cle span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: -1px; }
-  #ecarts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px 48px; }
-  #ecarts b { font-weight: 600; }
-  .piste { position: relative; height: 36px; margin-top: 4px; background: linear-gradient(var(--trait), var(--trait)) center / 100% 2px no-repeat; }
-  .piste i { position: absolute; top: 15px; height: 6px; background: var(--encre); left: calc((100% - 36px) * var(--a) + 18px); width: calc((100% - 36px) * (var(--b) - var(--a))); }
-  .piste span { position: absolute; top: 0; left: calc((100% - 36px) * var(--p)); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; color: var(--creux); }
-  .piste .lui { background: var(--lui); } .piste .elle { background: var(--elle); }
-
-  /* La liste */
-  .outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-  label { font-size: 14px; color: var(--doux); }
-  input, select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--encre); background: var(--creux); border: 1px solid var(--trait); border-radius: 8px; }
-  #compte { margin: 14px 0 6px; color: var(--doux); font-size: 14px; }
-  table { width: 100%; border-collapse: collapse; }
-  thead th { position: sticky; top: 0; z-index: 1; background: var(--fond); padding: 10px 0; text-align: left; font-weight: 600; box-shadow: 0 1px 0 var(--trait); }
-  thead th + th, td { width: 60px; text-align: center; }
-  tbody th { padding: 11px 12px 11px 0; text-align: left; font-weight: 600; line-height: 1.3; }
-  tbody th small { display: block; font-size: 14px; font-weight: 400; color: var(--doux); }
-  tbody tr { border-bottom: 1px solid #5a1a2c; }
-  td { font-size: 30px; }
-  td.vide { color: #b0727f; }
-  footer { max-width: 1000px; margin: auto; padding: 44px 16px 56px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; color: var(--doux); font-size: 14px; }
-  footer a { color: var(--lui); padding: 10px 0; }
-  @media (min-width: 760px) {
-    tbody th { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-block: 14px; }
-    tbody th small { text-align: right; }
-    thead th + th, td { width: 90px; }
-  }
-</style>
-</head>
-<body>
-<header>
-  <div class="enseigne">
-    <h1>Nos films et séries</h1>
-    <div class="panneau">
-      <p>Nos préférés à deux</p>
-      <ol id="affiche"></ol>
-    </div>
-  </div>
-</header>
+:root{color-scheme:dark;--bg:#3a0714;--panel:#520d20;--line:#7d2a3f;--ink:#fff1f1;--soft:#f0bcc6;--mint:#7ff0d0;--dark:#2a0410}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,9vw,52px)}h2{font-size:clamp(30px,6vw,40px);margin:0 0 8px}h3{font-size:20px;line-height:1.25;margin:0}
+p{margin:0}a{color:var(--mint)}
+button,input,select{font:inherit;color:inherit;border-radius:8px}
+button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;cursor:pointer}
+button[aria-pressed=true],.go{background:var(--mint);color:var(--dark);border-color:var(--mint);font-weight:600}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--dark);width:100%}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.w{max-width:1000px;margin:auto;padding:0 16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sm{font-size:14px;color:var(--soft)}[hidden]{display:none!important}
+header{background:var(--dark);position:sticky;top:0;z-index:2}
+nav{display:flex;gap:4px}
+nav a{padding:12px 10px;color:var(--soft);text-decoration:none;font-weight:600}
+nav a[aria-current]{color:var(--mint);box-shadow:inset 0 -3px var(--mint)}
+.salle{background:repeating-linear-gradient(90deg,#8d1430 0 14px,#a51b3b 14px 26px,#740e26 26px 40px)}
+.ecran{max-width:760px;margin:auto;background:#fff;color:var(--dark);padding:26px 20px 28px;min-height:400px}
+.ecran .sm{color:#6d3140}.ecran a{color:#8d1430}.ecran button{border-color:#c79aa6}
+.ecran button[aria-pressed=true],.ecran .go{background:#8d1430;border-color:#8d1430;color:#fff}
+.ecran :focus-visible{outline-color:#8d1430}
+#une{margin-top:22px}#une h1{margin:2px 0 6px}#une .why{font-size:18px;margin:12px 0;max-width:56ch}#une .row{margin-top:16px}
+.sieges{display:block;width:100%;height:80px}
+.bloc{padding-block:36px 8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.it p{max-width:62ch}.it .why{margin-top:4px}.it .row{justify-content:flex-end}
+.uni{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px 32px}.uni h3{padding:12px 0}.uni .it{grid-template-columns:minmax(0,1fr);align-content:start}.uni .it .row{justify-content:flex-start}
+.uni .it h4{margin:0;font-size:17px;line-height:1.3}
+.filtres{display:grid;gap:10px;margin:0 0 16px}
+footer{padding-block:28px 48px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}footer a{padding:10px 0}
+details{margin-top:28px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
+@media(max-width:620px){.it{grid-template-columns:minmax(0,1fr)}.it .row{justify-content:flex-start}}
+dialog{border:0;border-radius:12px;background:var(--panel);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:20px}
+dialog::backdrop{background:#1a0209cc}dialog label{display:block;margin-top:12px}
+#info{position:fixed;left:16px;right:16px;bottom:16px;max-width:480px;margin:auto;background:#fff;color:var(--dark);padding:8px 8px 8px 16px;border-radius:8px;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:56px}
+#info button{border-color:#c79aa6;flex:none}
+</style></head><body>
+<header><nav class="w" aria-label="Sections"><a href="#a-suivre">À suivre</a><a href="#idees">Toutes les idées</a><a href="#deja-vus">Déjà vus</a></nav></header>
 <main>
-  <section class="chiffres" id="chiffres" aria-label="En chiffres"></section>
-  <section id="desaccords">
-    <h2>Là où on n'est pas d'accord</h2>
-    <p class="cle"><span class="lui">Lui</span><span class="elle">Elle</span></p>
-    <ul id="ecarts"></ul>
-  </section>
-  <section id="notes">
-    <h2>Toutes nos notes</h2>
-    <div class="outils">
-      <label>Chercher<input id="q" type="search" autocomplete="off"></label>
-      <label>Type<select id="type"><option value="">Films et séries</option><option value="film">Films</option><option value="serie">Séries</option></select></label>
-      <label>Trier par<select id="tri"><option value="m">Moyenne</option><option value="l">Notes de lui</option><option value="e">Notes d'elle</option><option value="y">Plus récents</option><option value="t">Titre</option></select></label>
-    </div>
-    <p id="compte" aria-live="polite"></p>
-    <table>
-      <thead><tr><th scope="col">Titre</th><th scope="col" class="lui">Lui</th><th scope="col" class="elle">Elle</th></tr></thead>
-      <tbody id="liste"></tbody>
-    </table>
-  </section>
-  <noscript><p>Active JavaScript pour voir les notes.</p></noscript>
+<div id="a-suivre">
+<section class="salle"><div style="padding:0 clamp(16px,8vw,90px)"><div class="ecran">
+<div class="row" id="genre" role="group" aria-label="Film ou série"></div>
+<div id="une" aria-live="polite"><p class="sm">Chargement de vos recommandations…</p></div>
+</div></div>
+<svg class="sieges" viewBox="0 0 800 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><g id="sg"><path d="M4 90V34Q4 12 26 12H74Q96 12 96 34V90Z" fill="#2a0410"/><path d="M12 34Q12 19 28 19H72" fill="none" stroke="#7d2a3f" stroke-width="3"/></g></defs><g id="rang"></g></svg></section>
+<section class="w bloc" id="bcours" hidden><h2>Vous regardez en ce moment</h2><div id="cours"></div></section>
+<section class="w bloc" id="bsuite" hidden><h2>Et ensuite</h2><p class="sm" style="margin-bottom:12px">Dans l'ordre, pour vous deux.</p><div id="suite"></div></section>
+<section class="w bloc" id="buni" hidden><h2>Dans vos univers</h2><div class="uni" id="uni"></div></section>
+<section class="w bloc" id="btard" hidden><h2>Gardés pour plus tard</h2><div id="tard"></div></section>
+</div>
+<section class="w bloc" id="idees" hidden><div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 style="margin:0">Toutes les idées</h2><button id="plus">Ajouter un titre</button></div>
+<div class="filtres"><div class="row" id="genre2" role="group" aria-label="Film ou série"></div><div class="row" id="humeur" role="group" aria-label="Envie"></div><div class="row" id="temps" role="group" aria-label="Durée"></div></div>
+<div id="lidees"></div><details id="dnon" hidden><summary>Pas envie</summary><div id="lnon"></div></details></section>
+<section class="w bloc" id="deja-vus" hidden><h2>Déjà vus</h2><p class="sm" style="margin-bottom:12px">Ces titres ne sont plus proposés.</p><label class="sm" for="q">Chercher</label><input id="q" type="search" style="margin:4px 0 16px"><div id="lvus"></div></section>
 </main>
-<footer><span id="maj"></span><a href="/">Tous mes sites</a></footer>
-
-<!-- Les notes sont dans donnees.js : t titre, y année, k type, r réalisateur, l note de lui, e note d'elle.
-     À égalité, l'ordre du fichier fait foi. -->
+<footer class="w"><span>Vos choix sont gardés sur cet appareil.</span><a href="/">Tous mes sites</a></footer>
+<noscript><p class="w">Active JavaScript pour voir les recommandations.</p></noscript>
+<dialog id="ajout" aria-labelledby="at"><h2 id="at">Ajouter un titre</h2><form id="fa">
+<label for="xt">Titre</label><input id="xt" required maxlength="120">
+<label for="xk">Type</label><select id="xk"><option value="film">Film</option><option value="serie">Série</option></select>
+<label for="xs">Où le ranger ?</label><select id="xs"><option value="idee">À voir</option><option value="vu">Déjà vu</option></select>
+<label for="xw">Pourquoi il vous tente (facultatif)</label><input id="xw" maxlength="200">
+<div class="row" style="margin-top:16px"><button class="go">Ajouter</button><button type="button" id="xn">Annuler</button></div></form></dialog>
+<div id="info" role="status" hidden><span></span><button hidden>Annuler</button></div>
+<!-- Les titres sont dans donnees.js, dans l'ordre où les proposer : rg rang dans « À suivre », w pourquoi, n longueur, ou plateforme,
+     u/uo univers et ordre, tard, salle, pour lui/elle, vu. Les clics sont gardés dans le navigateur (clé films-v1). -->
 <script src="donnees.js"></script>
 <script>
 {
-  const $ = i => document.getElementById(i);
-  const E = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-  const { maj, titres } = window.FILMS;
-  const fr = n => String(Math.round(n * 10) / 10).replace(".", ",");
-  const moy = a => a.reduce((s, n) => s + n, 0) / a.length;
-  const m = x => x.l && x.e ? (x.l + x.e) / 2 : x.l || x.e;
-  const deux = titres.filter(x => x.l && x.e), de = k => titres.map(x => x[k]).filter(Boolean);
-
-  $("affiche").innerHTML = [...deux].sort((a, b) => m(b) - m(a)).slice(0, 5)
-    .map(x => `<li><span>${E(x.t)}</span><span>${fr(m(x))}</span></li>`).join("");
-
-  $("chiffres").innerHTML = `<div><b>${titres.length}</b>titres notés</div>
-    <div><b class="lui">${fr(moy(de("l")))}</b>de moyenne pour lui</div>
-    <div><b class="elle">${fr(moy(de("e")))}</b>de moyenne pour elle</div>`;
-
-  const ec = deux.filter(x => Math.abs(x.l - x.e) > 1).sort((a, b) => Math.abs(b.l - b.e) - Math.abs(a.l - a.e)).slice(0, 10);
-  const bas = Math.min(...ec.flatMap(x => [x.l, x.e])), p = n => (n - bas) / (10 - bas);
-  $("ecarts").innerHTML = ec.map(x => `<li><b>${E(x.t)}</b>
-    <div class="piste" role="img" aria-label="Lui ${E(x.l)}, elle ${E(x.e)}" style="--a:${p(Math.min(x.l, x.e))};--b:${p(Math.max(x.l, x.e))}">
-    <i></i><span class="lui" style="--p:${p(x.l)}">${E(x.l)}</span><span class="elle" style="--p:${p(x.e)}">${E(x.e)}</span></div></li>`).join("");
-
-  const cel = (n, c) => n ? `<td class="${c}">${E(n)}</td>` : `<td class="vide"><span aria-label="pas noté">–</span></td>`;
-  function liste() {
-    const q = $("q").value.trim().toLowerCase(), k = $("type").value, t = $("tri").value;
-    const v = titres.filter(x => (!k || x.k === k) && (!q || (x.t + " " + (x.r || "")).toLowerCase().includes(q)));
-    v.sort((a, b) => t === "t" ? a.t.localeCompare(b.t, "fr") : t === "m" ? m(b) - m(a) : (b[t] || 0) - (a[t] || 0));
-    $("compte").textContent = v.length ? v.length + (v.length > 1 ? " titres" : " titre") : "Aucun titre ne correspond.";
-    $("liste").innerHTML = v.map(x => `<tr><th scope="row"><span>${E(x.t)}</span><small>${[x.y, x.k === "serie" ? "série" : "film", x.r].filter(Boolean).map(E).join(" · ")}</small></th>${cel(x.l, "lui")}${cel(x.e, "elle")}</tr>`).join("");
-  }
-  for (const i of ["q", "type", "tri"]) $(i).addEventListener("input", liste);
-  liste();
-  const [a, mo, j] = maj.split("-").map(Number);
-  $("maj").textContent = "Notes relevées le " + new Date(a, mo - 1, j).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric" }) + ".";
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const G={'':'Peu importe',film:'Un film',serie:'Une série'};
+const M={tendu:'Tendu',epique:'Grand spectacle',tete:'Qui fait réfléchir',emotion:'Émouvant',leger:'Léger',pari:'Surprends-nous'};
+const T={f2:'Film de 2 h max',f25:'Film de 2 h 30 max',mini:'Mini-série'};
+const U=[['marvel','Marvel'],['sw','Star Wars'],['dune','Dune']];
+const AV={top:'Adoré',bien:'Bien',bof:'Bof',stop:'Arrêté en route'};
+const V=['a-suivre','idees','deja-vus'];
+let L=[],g='',h='',t='',saut=0,fini=null;
+const vu=x=>x.dv??!!x.vu;
+const idee=x=>!vu(x)&&!x.non&&!x.cours;
+const duree=x=>x.n||(x.k==='film'&&x.d?`${Math.floor(x.d/60)} h ${String(x.d%60).padStart(2,'0')}`:x.k==='serie'&&x.d?`épisodes d'environ ${x.d} min`:'');
+const meta=x=>[x.k==='serie'?'Série':'Film',x.y,duree(x),x.salle?'au cinéma':x.ou&&'sur '+x.ou,x.pour?'pour '+x.pour:''].filter(Boolean).map(E).join(' · ').replace('sur VOD','en VOD');
+const liens=x=>x.salle?'':`<a href="https://www.justwatch.com/be/recherche?q=${encodeURIComponent(x.t)}" target="_blank" rel="noopener">Où le voir</a>`;
+const B={go:'On regarde',vu:'Déjà vu',non:'Pas envie',re:'Remettre dans les idées',fin:'Terminé',top:'On a adoré',bien:'C\'était bien',bof:'Bof',stop:'On a arrêté'};
+const bt=(x,...a)=>`<div class="row">${a.map(k=>`<button data-a="${k}" data-i="${E(x.id)}" aria-label="${E(B[k]+' : '+x.t)}">${B[k]}</button>`).join('')}</div>`;
+const ligne=(x,b,H='h3')=>`<div class="it"><div><${H}>${E(x.t)}</${H}><p class="sm">${meta(x)}</p>${x.w?`<p class="why">${E(x.w)}</p>`:''}<p class="sm">${liens(x)}</p></div>${b}</div>`;
+const vide=m=>`<p class="sm" style="padding:16px 0">${m}</p>`;
+let tm;const dire=(m,annule)=>{const[s,b]=$('info').children;s.textContent=m;b.hidden=!annule;b.onclick=()=>{$('info').hidden=true;annule()};$('info').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('info').hidden=true,annule?8000:4500)};
+const CLE='films-v1';let S={};try{S=JSON.parse(localStorage.getItem(CLE))||{}}catch{}
+// S : par titre, ce qui a changé sur cet appareil. Un titre ajouté ici y est en entier.
+const relire=()=>{const base=window.FILMS.titres,ici=new Set(base.map(x=>x.id)),moi=Object.entries(S).filter(([i,p])=>!ici.has(i)&&p.t).map(([id,p])=>({...p,id}));
+ const tous=base.map(x=>({...x,...S[x.id]})),n=tous.findIndex(x=>!x.rg);L=[...tous.slice(0,n),...moi,...tous.slice(n)]};
+const ecrire=(id,p)=>{S[id]={...S[id],...p};let ok=true;try{localStorage.setItem(CLE,JSON.stringify(S))}catch{ok=false}relire();dessine();if(!ok)dire('Ce navigateur refuse de garder vos choix.');return ok};
+const change=(x,p,m)=>{const av=Object.fromEntries(Object.keys(p).map(k=>[k,x[k]??null]));if(ecrire(x.id,p))dire(m,()=>ecrire(x.id,av))};
+const boutons=(el,o,lire,cb)=>{el.innerHTML=Object.entries(o).map(([k,v])=>`<button type="button" data-k="${k}">${v}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){cb(b.dataset.k);dessine()}};el.maj=()=>{for(const c of el.children)c.setAttribute('aria-pressed',c.dataset.k===lire())}};
+function dessine(){
+ for(const i of['genre','genre2','humeur','temps'])$(i).maj();
+ const I=L.filter(idee),co=L.filter(x=>x.cours&&!vu(x));
+ // La file mise en avant : les titres classés, complétés par les meilleures idées pour deux.
+ const F=I.filter(x=>!x.salle&&!x.tard&&!x.pour&&(!x.u||x.rg)&&(!g||x.k===g)),n=Math.min(F.length,10),une=n?F[saut%n]:null;
+ $('une').innerHTML=une?`<p class="sm">${co.length?'La prochaine à lancer':'Regardez ça maintenant'}</p><h1>${E(une.t)}</h1><p class="sm">${meta(une)}</p><p class="why">${E(une.w||'')}</p><p>${liens(une)}</p><div class="row"><button class="go" data-a="go" data-i="${E(une.id)}">On regarde</button>${n>1?'<button data-a="autre">Une autre idée</button>':''}<button data-a="vu" data-i="${E(une.id)}">Déjà vu</button><button data-a="non" data-i="${E(une.id)}">Pas envie</button></div>`:'<p>Plus d\'idée dans ce genre. </p>';
+ $('bcours').hidden=!co.length;$('cours').innerHTML=co.map(x=>ligne({...x,w:fini===x.id?'Alors, verdict ?':''},fini===x.id?bt(x,'top','bien','bof','stop'):bt(x,'fin','re'))).join('');
+ const Q=F.filter(x=>x!==une).slice(0,9);$('bsuite').hidden=!Q.length;$('suite').innerHTML=Q.map(x=>ligne(x,bt(x,'go','vu','non'))).join('');
+ const un=U.map(([k,l])=>[l,I.filter(x=>x.u===k&&!x.tard).sort((a,b)=>(a.uo??99)-(b.uo??99))]).filter(a=>a[1].length);
+ $('buni').hidden=!un.length;$('uni').innerHTML=un.map(([l,a])=>`<div><h3>${l}</h3>${a.map(x=>ligne(x,bt(x,'go','vu','non'),'h4')).join('')}</div>`).join('');
+ const ta=I.filter(x=>x.tard);$('btard').hidden=!ta.length;$('tard').innerHTML=ta.map(x=>ligne(x,bt(x,'go','vu'))).join('');
+ $('lidees').innerHTML=I.filter(x=>(!g||x.k===g)&&(!h||(x.m||[]).includes(h))&&(!t||(t==='mini'?x.mini:x.k==='film'&&x.d&&x.d<=(t==='f2'?120:150)))).map(x=>ligne(x,bt(x,'go','vu','non'))).join('')||vide('Rien ne colle à ces filtres. Enlevez-en un.');
+ const no=L.filter(x=>x.non&&!vu(x));$('dnon').hidden=!no.length;$('lnon').innerHTML=no.map(x=>ligne(x,bt(x,'re'))).join('');
+ const q=$('q').value.trim().toLowerCase();
+ $('lvus').innerHTML=L.filter(x=>vu(x)&&(!q||x.t.toLowerCase().includes(q))).sort((a,b)=>a.t.localeCompare(b.t,'fr')).map(x=>`<div class="it"><div><h3>${E(x.t)}</h3><p class="sm">${[x.k==='serie'?'Série':'Film',x.y,AV[x.av]].filter(Boolean).map(E).join(' · ')}</p></div>${bt(x,'re')}</div>`).join('')||vide('Aucun titre ne correspond.')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,x=L.find(y=>y.id===b.dataset.i);
+ if(a==='autre'){saut++;dessine();$('une').querySelector('[data-a=autre]')?.focus();return}
+ if(!x)return;
+ if(a==='fin'){fini=x.id;dessine();$('cours').querySelector('[data-a=top]')?.focus();return}
+ if(a==='go')change(x,{cours:true},`« ${x.t} » est en cours. Bon visionnage !`);
+ else if(a==='vu')change(x,{dv:true,cours:null},`« ${x.t} » est rangé dans Déjà vus.`);
+ else if(a==='non')change(x,{non:true},`« ${x.t} » ne sera plus proposé.`);
+ else if(a==='re')change(x,{dv:false,non:null,cours:null,av:null},`« ${x.t} » est de retour dans les idées.`);
+ else{fini=null;change(x,{dv:true,cours:null,av:a},'C\'est noté.')}});
+boutons($('genre'),G,()=>g,k=>{g=k;saut=0});boutons($('genre2'),G,()=>g,k=>{g=k;saut=0});
+boutons($('humeur'),M,()=>h,k=>{h=h===k?'':k});boutons($('temps'),T,()=>t,k=>{t=t===k?'':k});
+$('q').addEventListener('input',dessine);
+$('plus').onclick=()=>$('ajout').showModal();$('xn').onclick=()=>$('ajout').close();
+$('fa').onsubmit=e=>{e.preventDefault();const ti=$('xt').value.trim();if(!ti)return;
+ if(L.some(x=>x.t.toLowerCase()===ti.toLowerCase())){dire('Ce titre est déjà dans le site.');return}
+ const x={t:ti,k:$('xk').value},w=$('xw').value.trim();if(w)x.w=w;if($('xs').value==='vu')x.dv=true;
+ if(ecrire('x'+Date.now().toString(36),x)){$('fa').reset();$('ajout').close();dire('Ajouté.')}};
+$('rang').innerHTML=Array.from({length:8},(_,i)=>`<use href="#sg" x="${i*100}"/>`).join('');
+function route(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];V.forEach(i=>$(i).hidden=i!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);route();relire();dessine();
 }
-</script>
-</body>
-</html>
+</script></body></html>
